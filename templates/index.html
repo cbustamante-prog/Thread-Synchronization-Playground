@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thread Synchronization Playground</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Thread Synchronization Playground</h1>
+        <p>Interactive environment for experimenting with OS synchronization concepts.</p>
+    </header>
+
+    <main>
+        <div class="tabs">
+            <button class="tab-btn active" data-target="mutex">Mutex (Critical Section)</button>
+            <button class="tab-btn" data-target="semaphore">Semaphore (Deadlock/Starvation)</button>
+            <button class="tab-btn" data-target="monitor">Monitor (Dining Philosophers)</button>
+        </div>
+
+        <div class="controls panel">
+            <div class="control-group">
+                <label class="switch">
+                    <input type="checkbox" id="sync-toggle" checked>
+                    <span class="slider round"></span>
+                </label>
+                <span id="sync-label">Synchronization ON (Safe)</span>
+            </div>
+            <div class="control-group">
+                <button id="btn-generate" class="primary-btn">Generate Simulation</button>
+            </div>
+            
+            <div class="control-group playback-controls disabled" id="playback-controls">
+                <button id="btn-prev">⏮ Prev</button>
+                <button id="btn-play">▶ Play</button>
+                <button id="btn-pause" style="display:none;">⏸ Pause</button>
+                <button id="btn-step">⏭ Step</button>
+                <button id="btn-reset">↺ Reset</button>
+                <span class="step-counter">Tick: <span id="tick-display">0</span> / <span id="total-ticks">0</span></span>
+            </div>
+            
+            <div class="control-group speed-control">
+                 <label for="speed-slider">Speed:</label>
+                 <input type="range" id="speed-slider" min="1" max="10" value="5">
+            </div>
+        </div>
+        
+        <div id="status-banner" class="status-banner hidden"></div>
+
+        <div class="content-area">
+            <div class="visualization-panel panel">
+                <h2>Visualization</h2>
+                <div id="vis-container">
+                    <!-- Dynamic visualization content injected here -->
+                    <div class="placeholder">Click "Generate Simulation" to start.</div>
+                </div>
+            </div>
+
+            <div class="logs-panel panel">
+                <h2>Event Log</h2>
+                <div id="log-container" class="log-container">
+                    <!-- Logs injected here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="state-panel panel">
+            <h2>System State</h2>
+            <div id="state-container" class="state-grid">
+                <!-- State variables injected here -->
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

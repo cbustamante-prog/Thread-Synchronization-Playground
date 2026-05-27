@@ -1,0 +1,509 @@
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #34495e;
+    --accent-color: #3498db;
+    --success-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --warning-color: #f39c12;
+    --bg-color: #f5f6fa;
+    --panel-bg: #ffffff;
+    --text-color: #333333;
+    --border-color: #dcdde1;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem 2rem;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+header p {
+    margin: 0.5rem 0 0 0;
+    opacity: 0.8;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.panel {
+    background: var(--panel-bg);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.tab-btn {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    background: #e1e8ed;
+    color: #555;
+    font-weight: bold;
+    border-radius: 5px 5px 0 0;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tab-btn.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.tab-btn:hover:not(.active) {
+    background: #d1d8dd;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: center;
+    background: var(--panel-bg);
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    background: #ecf0f1;
+    color: var(--text-color);
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #bdc3c7;
+}
+
+.primary-btn {
+    background: var(--accent-color);
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #2980b9;
+}
+
+/* Premium Playback Controls Styling */
+.playback-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.playback-controls button {
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
+}
+
+#btn-play, #btn-pause {
+    background-color: var(--success-color);
+}
+
+#btn-play:hover, #btn-pause:hover {
+    background-color: #27ae60;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(46, 204, 113, 0.25);
+}
+
+#btn-prev, #btn-step {
+    background-color: var(--accent-color);
+}
+
+#btn-prev:hover, #btn-step:hover {
+    background-color: #2980b9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.25);
+}
+
+#btn-reset {
+    background-color: var(--warning-color);
+}
+
+#btn-reset:hover {
+    background-color: #d35400;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(243, 156, 18, 0.25);
+}
+
+.playback-controls button:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.playback-controls.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.step-counter {
+    margin-left: 1.5rem;
+    font-family: monospace;
+    font-size: 1.1rem;
+    color: #7f8c8d;
+    background: #f1f2f6;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+
+/* Toggle Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--danger-color);
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: var(--success-color);
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+.slider.round {
+  border-radius: 24px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* Status Banner */
+.status-banner {
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    text-align: center;
+}
+.status-banner.hidden { display: none; }
+.status-error { background-color: #fadbd8; color: #c0392b; border: 1px solid #e74c3c; }
+.status-success { background-color: #d5f5e3; color: #27ae60; border: 1px solid #2ecc71; }
+
+/* Content Area (Vis + Logs) */
+.content-area {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 1rem;
+}
+
+.log-container {
+    height: 400px;
+    overflow-y: auto;
+    background: #2f3640;
+    color: #f5f6fa;
+    padding: 1rem;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9rem;
+    position: relative;
+}
+
+.log-entry {
+    margin-bottom: 6px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border-left: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+.log-entry.past {
+    opacity: 0.75; /* Readable but secondary for past events */
+}
+.log-thread-T1 { color: #3498db; }
+.log-thread-T2 { color: #e74c3c; }
+.log-thread-P0 { color: #3498db; }
+.log-thread-P1 { color: #e74c3c; }
+.log-thread-P2 { color: #2ecc71; }
+.log-thread-P3 { color: #f1c40f; }
+.log-thread-P4 { color: #9b59b6; }
+.log-action-ACQUIRE, .log-action-SEM_WAIT { font-weight: bold; }
+.log-action-RELEASE, .log-action-SEM_SIGNAL { font-weight: bold; }
+.log-action-BLOCKED { color: #e67e22; font-style: italic; }
+.log-action-ERROR { color: #e74c3c; font-weight: bold; }
+
+.log-entry.active {
+    opacity: 1; /* Fully visible for the active step */
+    background-color: rgba(241, 196, 15, 0.18);
+    border-left: 3px solid #f1c40f;
+    box-shadow: inset 0 0 4px rgba(241, 196, 15, 0.1), 0 2px 4px rgba(0,0,0,0.15);
+    font-weight: bold;
+}
+
+/* State Grid */
+.state-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.state-item {
+    background: #f1f2f6;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+.state-item strong {
+    color: var(--primary-color);
+    margin-right: 0.5rem;
+}
+
+/* Visualization Styles */
+#vis-container {
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: #fafafa;
+    border: 1px dashed var(--border-color);
+    border-radius: 4px;
+}
+
+.placeholder {
+    color: #7f8c8d;
+    font-style: italic;
+}
+
+/* Mutex Vis */
+.bank-vis {
+    text-align: center;
+}
+.bank-balance {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--success-color);
+    margin: 1rem 0;
+}
+.threads-container {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+}
+.thread-box {
+    padding: 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background: white;
+    width: 150px;
+}
+.thread-box.active {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+}
+
+/* Monitor / Dining Philosophers Vis */
+.table-vis {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+}
+.table {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150px;
+    height: 150px;
+    background: #8B4513;
+    border-radius: 50%;
+}
+.philosopher {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: #3498db;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    transform: translate(-50%, -50%);
+    transition: background 0.3s;
+}
+.philosopher.THINKING { background: #95a5a6; }
+.philosopher.HUNGRY { background: #f39c12; }
+.philosopher.EATING { background: #2ecc71; }
+
+.fork {
+    position: absolute;
+    width: 4px;
+    height: 40px;
+    background: silver;
+    transform-origin: center;
+}
+
+/* Semaphore Vis */
+.sem-vis {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    padding: 1rem;
+}
+.resource-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: #ecf0f1;
+    border-radius: 4px;
+}
+.resource-icon {
+    font-size: 2rem;
+}
+.owner-tag {
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    background: #bdc3c7;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+.owner-tag.owned {
+    background: var(--accent-color);
+    color: white;
+}
+
+/* Dining Philosophers Monitor Visualization styles */
+.monitor-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    width: 100%;
+    padding: 0 1rem;
+}
+
+.legend-container {
+    background: #ffffff;
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-width: 160px;
+    box-sizing: border-box;
+}
+
+.legend-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.legend-group h4 {
+    margin: 0 0 0.2rem 0;
+    font-size: 0.85rem;
+    color: var(--primary-color);
+    border-bottom: 1.5px solid #ecf0f1;
+    padding-bottom: 0.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Legend and Philosopher State Colors */
+.legend-color.state-thinking { background: #95a5a6; }
+.legend-color.state-hungry { background: #f39c12; }
+.legend-color.state-eating { background: #2ecc71; }
+
+.legend-color.p0-color { background: #3498db; }
+.legend-color.p1-color { background: #e74c3c; }
+.legend-color.p2-color { background: #2ecc71; }
+.legend-color.p3-color { background: #f1c40f; }
+.legend-color.p4-color { background: #9b59b6; }
+.legend-color.unowned-color { background: silver; }
+
+/* Transition styling for fork colors */
+.fork {
+    transition: background-color 0.3s ease;
+}
